@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rafiki</title>
+    <style>
+       form{
+        background-color: aqua;
+        border: 2px solid rgb(163, 135, 190);
+        margin-top: 5%;
+        margin-bottom: auto;
+        margin-left: 35%;
+        margin-right: 35%;
+        padding: 15px;
+       }
+    </style>
+</head>
+<body>
+    <form>
+    <input type="number" id="amount" placeholder="enter amount"><br><br>
+    <select id="from">
+        <option value=""></option>
+         <option value="FRW">FRW</option>
+        <option value="USD">USD</option>
+    </select>
+        <select id="to">
+            <option value=""></option>
+        <option value="USD">USD</option>
+        <option value="FRW">FRW</option>
+    </select><br><br>
+    <input id="result">
+    <button onclick="convert()">convert</button><br><br>
+    </form>
+    <script>
+        const rates ={
+            USD: {FRW:1450},
+            FRW:{USD:0.9}
+        };
+        function convert() {
+            let amount= document.getElementById("amount").value;
+            let from= document.getElementById("from").value;
+            let to= document.getElementById("to").value;
+            let convertedamount= amount * rates[from][to];
+            //to check  amount entered
+            if(from===to){
+                document.getElementById("result").value="same currency";
+                return;
+            }
+            document.getElementById("result").value= convertedamount;
+        }
+    </script>
+</body>
+</html>
